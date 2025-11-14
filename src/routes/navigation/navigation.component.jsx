@@ -1,8 +1,10 @@
-import { Fragment } from "react";
-import { Outlet, Link } from "react-router-dom";
+import { Fragment } from 'react';
+import { Link, Outlet } from 'react-router-dom';
 
-import CrwnLogo from "../../assets/crown.svg?react";
-import "./navigation.styles.scss";
+import CrwnLogo from '../../assets/crown.svg?react';
+
+import './navigation.styles.scss';
+
 const Navigation = () => {
   return (
     <Fragment>
