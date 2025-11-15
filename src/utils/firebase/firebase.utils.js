@@ -3,6 +3,7 @@ import {
   createUserWithEmailAndPassword,
   getAuth,
   GoogleAuthProvider,
+  signInWithEmailAndPassword,
   signInWithPopup,
 } from 'firebase/auth';
 import { doc, getDoc, getFirestore, setDoc } from 'firebase/firestore';
@@ -15,7 +16,8 @@ const firebaseConfig = {
   messagingSenderId: '301303881698',
   appId: '1:301303881698:web:5ad4b840dc791c7c65e3bb',
 };
-const firebaseApp = initializeApp(firebaseConfig);
+
+initializeApp(firebaseConfig);
 
 const googleProvider = new GoogleAuthProvider();
 
@@ -65,4 +67,12 @@ export const createAuthUserWithEmailAndPassword = async (email, password) => {
   }
 
   return await createUserWithEmailAndPassword(auth, email, password);
+};
+
+export const signInAuthUserWithEmailAndPassword = async (email, password) => {
+  if (!email || !password) {
+    return;
+  }
+
+  return await signInWithEmailAndPassword(auth, email, password);
 };

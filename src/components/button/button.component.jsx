@@ -7,6 +7,7 @@ const BUTTON_TYPE_CLASSES = {
 const Button = ({ children, buttonOptions }) => {
   return (
     <button
+      onClick={buttonOptions.onClick}
       className={`button-container ${BUTTON_TYPE_CLASSES[buttonOptions.variant]}`}
       type={buttonOptions.type}
     >

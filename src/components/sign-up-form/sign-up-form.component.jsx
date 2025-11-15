@@ -53,7 +53,7 @@ const SignUpForm = () => {
   };
   return (
     <div className="sign-up-container">
-      <h2>Don't have an account?</h2>
+      <h2>I do not have an account</h2>
       <span> Sign up with your email and password</span>
       <form onSubmit={handleSubmit}>
         <FormInput
@@ -84,7 +84,7 @@ const SignUpForm = () => {
           label="Password"
           inputOptions={{
             id: 'password',
-            type: 'text',
+            type: 'password',
             required: true,
             onChange: handleChange,
             name: 'password',
@@ -96,7 +96,7 @@ const SignUpForm = () => {
           label="Confirm Password"
           inputOptions={{
             id: 'confirmPassword',
-            type: 'text',
+            type: 'password',
             required: true,
             onChange: handleChange,
             name: 'confirmPassword',
