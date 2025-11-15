@@ -39,8 +39,16 @@ const SignInForm = () => {
       resetFormFields();
     } catch (error) {
       const errorCode = error.code;
-      const errorMessage = error.message;
-      console.error(errorCode, errorMessage);
+      switch (errorCode) {
+        case 'auth/wrong-password':
+          alert('incorrect password for email');
+          break;
+        case 'auth/user-not-found':
+          alert('no user associated with this email');
+          break;
+        default:
+          console.log(error);
+      }
     }
   };
 
@@ -64,7 +72,6 @@ const SignInForm = () => {
             value: email,
           }}
         />
-
         <FormInput
           label="Password"
           inputOptions={{
@@ -77,21 +84,15 @@ const SignInForm = () => {
           }}
         />
         <div className="buttons-container">
+          <Button buttonOptions={{ type: 'submit' }}>Sign In</Button>
           <Button
             buttonOptions={{
-              type: 'submit',
-            }}
-          >
-            Sign In
-          </Button>
-          <Button
-            buttonOptions={{
-              onClick: handleSignInWithGoogle,
               type: 'button',
               variant: 'google',
+              onClick: { handleSignInWithGoogle },
             }}
           >
-            Sign In With Google
+            Google sign in
           </Button>
         </div>
       </form>
